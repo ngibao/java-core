@@ -1,4 +1,4 @@
-package Leetcode.BTCollectionFramework.Array.BT1431;
+package Leetcode.Array.BT1431;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package Leetcode.BTCollectionFramework.Array.BT1672;
+package Leetcode.Array.BT1672;
 
 public class Main {
     public static void main(String[] args) {

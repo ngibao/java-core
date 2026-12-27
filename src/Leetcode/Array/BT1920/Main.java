@@ -1,4 +1,4 @@
-package Leetcode.BTCollectionFramework.Array.BT1920;
+package Leetcode.Array.BT1920;
 
 import java.util.Arrays;
 

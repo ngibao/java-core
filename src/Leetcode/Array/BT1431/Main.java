@@ -1,4 +1,4 @@
-package Leetcode.BTCollectionFramework.Array.BT1431;
+package Leetcode.Array.BT1431;
 
 import java.util.List;
 import java.util.Scanner;

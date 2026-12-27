@@ -1,5 +1,5 @@
 // Bài 1480 - Leetcode
-package Leetcode.BTCollectionFramework.Array.BT1480;
+package Leetcode.Array.BT1480;
 
 public class Main {
     public static void main(String[] args) {

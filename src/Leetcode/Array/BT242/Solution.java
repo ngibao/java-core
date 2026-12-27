@@ -1,4 +1,4 @@
-package Leetcode.BTCollectionFramework.Array.BT242;
+package Leetcode.Array.BT242;
 
 //Input: s = "anagram", t = "nagaram"
 //Output: true

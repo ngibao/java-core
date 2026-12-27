@@ -1,4 +1,4 @@
-package Leetcode.BTCollectionFramework.Array.BT1480;
+package Leetcode.Array.BT1480;
 
 class Solution {
     public static int[] runningSum(int[] nums) {
