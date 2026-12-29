@@ -1,4 +1,19 @@
 package lab06_hoidanit;
 
-public class Engineer {
+public class Engineer extends Person implements Trainable{
+    String specialty;
+
+    public Engineer(String specialty, String name, int age){
+        super(name, age);
+        this.specialty = specialty;
+    }
+
+    @Override
+    public void attendTraining(String topic){
+        System.out.println("Engineer "+ super.getName() + " is attending training on " + topic);
+    }
+    @Override
+    public void work(){
+        System.out.println("Engineer " + super.getName() + " is working on " + this.specialty + " project");
+    }
 }
