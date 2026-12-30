@@ -15,12 +15,16 @@ class Solution {
 //          - Nếu trong map đã có key bằng với phần tử đó thì giữ nguyên key, sau đó value +1
 //          - Nếu map chưa có key bằng phần tử đó thì thêm vào map và set value = 1
         for (int i=0; i<nums1.length; i++){
-            if (mapNums1.containsKey(nums1[i])){
-                mapNums1.put(nums1[i], mapNums1.get(nums1[i]) + 1);
-            }
-            else {
-                mapNums1.put(nums1[i], 1);
-            }
+//            if (mapNums1.containsKey(nums1[i])){
+//                mapNums1.put(nums1[i], mapNums1.get(nums1[i]) + 1);
+//            }
+//            else {
+//                mapNums1.put(nums1[i], 1);
+//            }
+//          Dùng getOrDefault(key, defaultValue):
+//              + Trả về value của key nếu key có tồn tại
+//              + Trả về defaultValue nếu key không tồn tại
+            mapNums1.put(nums1[i], mapNums1.getOrDefault(nums1[i],0)+1);
         }
 
 //      Duyệt nums2 để xem:
