@@ -1,30 +1,44 @@
-package Leetcode.BTCollectionFramework.Set.BT350;
+package Leetcode.BTCollectionFramework.Map.BT350;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 //Input: nums1 = [1,2,2,1], nums2 = [2,2]
 //Output: [2,2]
+
+//Input: nums1 = [4,9,5], nums2 = [9,4,9,8,4]
+//Output: [4,9]
 class Solution {
     public static int[] intersect(int[] nums1, int[] nums2) {
-        Set<Integer> set =  new HashSet<>();
-        List<Integer> list = new ArrayList<>();
-
-        for (int i: nums1){
-            set.add(i);
-        }
-//      s1 = [1,2,2,1]
-        for (int i: nums2){ // [2,2]
-            if (!set.add(i)){
-                list.add(i);
+        Map<Integer, Integer> mapNums1 =  new HashMap<>();
+        List<Integer> list =  new ArrayList<>();
+//      Duyệt vòng lặp nums1:
+//          - Nếu trong map đã có key bằng với phần tử đó thì giữ nguyên key, sau đó value +1
+//          - Nếu map chưa có key bằng phần tử đó thì thêm vào map và set value = 1
+        for (int i=0; i<nums1.length; i++){
+            if (mapNums1.containsKey(nums1[i])){
+                mapNums1.put(nums1[i], mapNums1.get(nums1[i]) + 1);
+            }
+            else {
+                mapNums1.put(nums1[i], 1);
             }
         }
+
+//      Duyệt nums2 để xem:
+//          - Nếu phần tử nums2[i] bằng với key của mapNums1 thì lấy value của key đó -1
+//          - Sau đó kiểm tra nếu value còn >= 0 thì thêm key đó (phần tử nums2[i] hiện tại)
+//          vào List kết quả luôn
+        for (int i=0; i<nums2.length; i++){     // mapNums1 = {4,1; 9,1; 5,1}
+            if (mapNums1.containsKey(nums2[i])){ //Input: nums1 = [4,9,5], nums2 = [9,4,9,8,4]
+                mapNums1.put(nums2[i], mapNums1.get(nums2[i]) - 1);
+                if (mapNums1.get(nums2[i]) >= 0){
+                    list.add(nums2[i]);
+                }
+            }
+        }
+//      Do đề yêu cầu trả về mảng int[] nên tạo mảng int[] copy từ List đã chứa các phần tử kết quả
         int[] result = new int[list.size()];
-        int index = 0;
-        for (int i: list){
-            result[index++] = i;
+        for (int i=0; i<list.size(); i++){
+            result[i] = list.get(i);
         }
         return result;
     }
